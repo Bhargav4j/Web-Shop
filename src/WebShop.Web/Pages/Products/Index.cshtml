@@ -1,0 +1,56 @@
+@page
+@model WebShop.Web.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h1>Products</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<form method="get" class="mb-3">
+    <div class="row">
+        <div class="col-md-4">
+            <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Search products..." />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-secondary">Search</button>
+        </div>
+    </div>
+</form>
+
+<div class="row">
+    @if (Model.Products != null && Model.Products.Any())
+    {
+        @foreach (var item in Model.Products)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    @if (!string.IsNullOrEmpty(item.ThumbImgPath))
+                    {
+                        <img src="@item.ThumbImgPath" class="card-img-top" alt="@item.Name" style="height: 200px; object-fit: cover;">
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="card-text">
+                            <strong>Material:</strong> @item.MaterialName<br />
+                            <strong>Diameter:</strong> @item.Diameter mm<br />
+                            <strong>Price:</strong> $@item.PricePerMeter per meter
+                        </p>
+                        <a asp-page="Details" asp-route-id="@item.ProductID" class="btn btn-info btn-sm">Details</a>
+                        <a asp-page="Edit" asp-route-id="@item.ProductID" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-page="Delete" asp-route-id="@item.ProductID" class="btn btn-danger btn-sm">Delete</a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <p class="text-muted">No products found.</p>
+        </div>
+    }
+</div>

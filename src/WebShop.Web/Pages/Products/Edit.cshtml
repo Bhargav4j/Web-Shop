@@ -1,0 +1,76 @@
+@page "{id:int}"
+@model WebShop.Web.Pages.Products.EditModel
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<h1>Edit Product</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Input.ProductID" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.Name" class="control-label"></label>
+                <input asp-for="Input.Name" class="form-control" />
+                <span asp-validation-for="Input.Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.Description" class="control-label"></label>
+                <textarea asp-for="Input.Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Input.Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.SKU" class="control-label"></label>
+                <input asp-for="Input.SKU" class="form-control" />
+                <span asp-validation-for="Input.SKU" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.PricePerMeter" class="control-label"></label>
+                <input asp-for="Input.PricePerMeter" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="Input.PricePerMeter" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.Diameter" class="control-label"></label>
+                <input asp-for="Input.Diameter" class="form-control" type="number" step="0.1" />
+                <span asp-validation-for="Input.Diameter" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.MaterialID" class="control-label"></label>
+                <select asp-for="Input.MaterialID" class="form-control" asp-items="Model.Materials">
+                    <option value="">-- Select Material --</option>
+                </select>
+                <span asp-validation-for="Input.MaterialID" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.LargeImgPath" class="control-label"></label>
+                <input asp-for="Input.LargeImgPath" class="form-control" />
+                <span asp-validation-for="Input.LargeImgPath" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Input.ThumbImgPath" class="control-label"></label>
+                <input asp-for="Input.ThumbImgPath" class="form-control" />
+                <span asp-validation-for="Input.ThumbImgPath" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

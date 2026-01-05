@@ -1,0 +1,40 @@
+@page
+@model WebShop.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to WebShop</h1>
+    <p class="lead">Your one-stop shop for quality fishing cord products</p>
+
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Browse Products</h5>
+                    <p class="card-text">Explore our wide selection of fishing cords in various materials and sizes.</p>
+                    <a asp-page="/Products/Index" class="btn btn-primary">View Products</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Materials</h5>
+                    <p class="card-text">Learn about our different cord materials and their properties.</p>
+                    <a asp-page="/Materials/Index" class="btn btn-primary">View Materials</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Orders</h5>
+                    <p class="card-text">Manage and track your orders.</p>
+                    <a asp-page="/Orders/Index" class="btn btn-primary">View Orders</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+@page "{id:int}"
+@model WebShop.Web.Pages.Products.DeleteModel
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<h1>Delete Product</h1>
+
+<h3>Are you sure you want to delete this product?</h3>
+<div>
+    <hr />
+    @if (Model.Product != null)
+    {
+        <dl class="row">
+            <dt class="col-sm-3">Name</dt>
+            <dd class="col-sm-9">@Model.Product.Name</dd>
+
+            <dt class="col-sm-3">Description</dt>
+            <dd class="col-sm-9">@Model.Product.Description</dd>
+
+            <dt class="col-sm-3">SKU</dt>
+            <dd class="col-sm-9">@Model.Product.SKU</dd>
+
+            <dt class="col-sm-3">Price Per Meter</dt>
+            <dd class="col-sm-9">$@Model.Product.PricePerMeter</dd>
+
+            <dt class="col-sm-3">Diameter</dt>
+            <dd class="col-sm-9">@Model.Product.Diameter mm</dd>
+
+            <dt class="col-sm-3">Material</dt>
+            <dd class="col-sm-9">@Model.Product.MaterialName</dd>
+        </dl>
+
+        <form method="post">
+            <input type="hidden" asp-for="Product.ProductID" />
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    }
+    else
+    {
+        <p class="text-danger">Product not found.</p>
+    }
+</div>
